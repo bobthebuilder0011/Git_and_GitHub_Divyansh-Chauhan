@@ -1,9 +1,9 @@
-[
+﻿[
   {
     "id": 1,
     "name": "Divyansh Chauhan",
     "course": "DevOps",
-    "topic": "Flask & MongoDB Atlas"
+    "topic": "Git & GitHub Workflow"
   },
   {
     "id": 2,
@@ -16,5 +16,11 @@
     "name": "Priya Sharma",
     "course": "DevOps",
     "topic": "Python & Bash"
+  },
+  {
+    "id": 4,
+    "name": "Rohan Patel",
+    "course": "DevOps",
+    "topic": "Flask & MongoDB Atlas"
   }
 ]
