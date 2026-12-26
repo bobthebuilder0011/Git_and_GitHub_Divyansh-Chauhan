@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 from datetime import datetime, timezone
 from flask import Flask, jsonify, redirect, render_template, request, url_for
@@ -79,5 +79,32 @@ def success():
     return render_template("success.html")
 
 
+
+@app.route("/todo", methods=["GET"])
+def todo_page():
+    """Task 3 (master_1): Render the To-Do frontend page."""
+    return render_template("todo.html")
+
+
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    """Task 3 (master_2): Accept itemName and itemDescription and store in MongoDB."""
+    item_name = request.form.get("itemName", "").strip()
+    item_description = request.form.get("itemDescription", "").strip()
+    if not item_name or not item_description:
+        return jsonify({"error": "itemName and itemDescription are required"}), 400
+    try:
+        collection = get_collection()
+        doc = {
+            "itemName": item_name,
+            "itemDescription": item_description,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        }
+        result = collection.insert_one(doc)
+        return jsonify({"message": "To-Do item submitted successfully", "id": str(result.inserted_id)}), 201
+    except Exception as exc:
+        return jsonify({"error": str(exc)}), 500
+
 if __name__ == "__main__":
     app.run(debug=True, host="127.0.0.1", port=5000)
+
